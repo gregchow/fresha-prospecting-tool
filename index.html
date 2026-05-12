@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fresha Sales Prospecting Tool</title>
+<style>
+  :root {
+    --bg: #f6f7fb;
+    --card: #ffffff;
+    --ink: #0f172a;
+    --ink-2: #475569;
+    --ink-3: #94a3b8;
+    --border: #e2e8f0;
+    --brand: #111827;
+    --accent: #6750ff;
+    --accent-2: #4f3dd9;
+    --good: #16a34a;
+    --warn: #d97706;
+    --danger: #dc2626;
+    --shadow: 0 1px 2px rgba(15,23,42,.04), 0 8px 24px rgba(15,23,42,.06);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 28px 24px 80px;
+  }
+  header.app {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand-mark {
+    width: 36px; height: 36px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #6750ff 0%, #b452ff 100%);
+    display: grid; place-items: center;
+    color: white; font-weight: 800; font-size: 18px;
+    box-shadow: var(--shadow);
+  }
+  h1 {
+    font-size: 20px;
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+  .subtitle { color: var(--ink-2); font-size: 13px; margin-top: 2px; }
+  .tabs {
+    display: inline-flex;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 4px;
+    box-shadow: var(--shadow);
+  }
+  .tab {
+    border: 0;
+    background: transparent;
+    padding: 9px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-2);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all .15s;
+  }
+  .tab:hover { color: var(--ink); }
+  .tab.active {
+    background: var(--ink);
+    color: white;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 380px 1fr;
+    gap: 20px;
+  }
+  @media (max-width: 960px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+  }
+  .card h2 {
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: var(--ink-3);
+    margin: 0 0 14px;
+    font-weight: 700;
+  }
+  .field { margin-bottom: 14px; }
+  .field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-2);
+    margin-bottom: 6px;
+  }
+  .field input[type="text"],
+  .field select,
+  .field textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    font-size: 14px;
+    font-family: inherit;
+    background: #fff;
+    color: var(--ink);
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(103, 80, 255, .12);
+  }
+  .checkbox-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 6px;
+    max-height: 280px;
+    overflow-y: auto;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 8px;
+    background: #fafbfd;
+  }
+  .check-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 6px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    line-height: 1.35;
+    transition: background .12s;
+  }
+  .check-row:hover { background: #eef0f6; }
+  .check-row input { margin-top: 3px; flex-shrink: 0; }
+  .btn {
+    appearance: none;
+    border: 0;
+    background: var(--ink);
+    color: white;
+    padding: 12px 18px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    width: 100%;
+    transition: transform .08s, background .15s;
+  }
+  .btn:hover { background: #1f2937; }
+  .btn:active { transform: scale(0.99); }
+  .btn-secondary {
+    background: white;
+    color: var(--ink);
+    border: 1px solid var(--border);
+  }
+  .btn-secondary:hover { background: #f1f5f9; }
+  .btn-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 4px;
+  }
+  .output-area {
+    min-height: 320px;
+  }
+  .output-area .placeholder {
+    text-align: center;
+    color: var(--ink-3);
+    padding: 60px 20px;
+    font-size: 14px;
+  }
+  .message-block {
+    background: #fafbfd;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+  .message-block .meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    gap: 10px;
+  }
+  .pill {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: #eef2ff;
+    color: var(--accent-2);
+  }
+  .pill.warm { background: #fff7ed; color: var(--warn); }
+  .pill.cold { background: #eff6ff; color: #2563eb; }
+  .pill.followup { background: #ecfdf5; color: var(--good); }
+  .copy-btn {
+    background: white;
+    color: var(--ink);
+    border: 1px solid var(--border);
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .15s;
+  }
+  .copy-btn:hover { background: #f1f5f9; }
+  .copy-btn.copied { background: var(--good); color: white; border-color: var(--good); }
+  .subject-line {
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--ink);
+    margin-bottom: 8px;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed var(--border);
+  }
+  .body-text {
+    white-space: pre-wrap;
+    font-size: 13.5px;
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
+    line-height: 1.55;
+  }
+  /* 7-day plan styling */
+  .plan-summary {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  @media (max-width: 640px) { .plan-summary { grid-template-columns: repeat(2, 1fr); } }
+  .stat {
+    background: #fafbfd;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+  }
+  .stat .label { font-size: 11px; color: var(--ink-3); text-transform: uppercase; letter-spacing: .06em; font-weight: 700;}
+  .stat .value { font-size: 22px; font-weight: 700; color: var(--ink); margin-top: 2px;}
+  .stat .sub { font-size: 11px; color: var(--ink-2); margin-top: 2px;}
+  .day-card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #fafbfd;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+  }
+  .day-card h3 {
+    margin: 0 0 4px;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .day-card .day-meta { font-size: 12px; color: var(--ink-2); margin-bottom: 10px;}
+  .day-card ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .day-card li {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 7px 0;
+    border-top: 1px solid var(--border);
+    font-size: 13.5px;
+  }
+  .day-card li:first-child { border-top: 0; }
+  .day-card li input[type="checkbox"] { margin-top: 4px; flex-shrink: 0; transform: scale(1.1); cursor: pointer; }
+  .done-mark {
+    text-decoration: line-through;
+    color: var(--ink-3);
+  }
+  .math-note {
+    background: #f1f5f9;
+    border-left: 3px solid var(--accent);
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    color: var(--ink-2);
+    margin-top: 18px;
+  }
+  .math-note strong { color: var(--ink); }
+  .tag {
+    display: inline-block;
+    background: #eef2ff;
+    color: var(--accent-2);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 4px;
+    margin-right: 4px;
+  }
+  .helper {
+    font-size: 12px;
+    color: var(--ink-3);
+    margin-top: -8px;
+    margin-bottom: 14px;
+  }
+  .panel-hide { display: none; }
+  .footer-note {
+    margin-top: 28px;
+    font-size: 12px;
+    color: var(--ink-3);
+    text-align: center;
+  }
+  details { margin-top: 10px; }
+  details summary { cursor: pointer; font-size: 12px; color: var(--ink-2); font-weight: 600; }
+  details[open] summary { margin-bottom: 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app">
+    <div class="brand">
+      <div class="brand-mark">F</div>
+      <div>
+        <h1>Fresha Sales Prospecting Tool</h1>
+        <div class="subtitle">Cold outreach · Lead reactivation · 7-day pipeline plan</div>
+      </div>
+    </div>
+    <div class="tabs">
+      <button class="tab active" data-mode="cold">Cold Outreach</button>
+      <button class="tab" data-mode="reactivate">Reactivate</button>
+      <button class="tab" data-mode="plan">7-Day Plan</button>
+    </div>
+  </header>
+
+  <div class="grid">
+
+    <!-- INPUT PANEL -->
+    <section class="card">
+      <h2>Inputs</h2>
+
+      <div class="field">
+        <label>Your name (signs the message)</label>
+        <input type="text" id="repName" placeholder="e.g., Alex Morgan">
+      </div>
+
+      <div class="field" id="contactField">
+        <label>Prospect contact name (optional)</label>
+        <input type="text" id="contactName" placeholder="e.g., Jamie">
+      </div>
+
+      <div class="field" id="businessField">
+        <label>Business name (optional)</label>
+        <input type="text" id="businessName" placeholder="e.g., Studio Bloom">
+      </div>
+
+      <div class="field">
+        <label>ICP type</label>
+        <select id="icp">
+          <option value="hair">Hair Salon</option>
+          <option value="nail">Nail Bar / Nail Studio</option>
+          <option value="beauty">Beauty Salon</option>
+          <option value="barber">Barbershop</option>
+          <option value="medspa">Medspa</option>
+          <option value="dogspa">Dog Spa</option>
+          <option value="tanning">Tanning / Tattoo Studio</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Business size</label>
+        <select id="size">
+          <option value="small">2 to 6 bookable staff</option>
+          <option value="large">6+ bookable staff</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Current platform (competitor)</label>
+        <select id="competitor">
+          <option value="none">None / pen + paper / unknown</option>
+          <option value="vagaro">Vagaro</option>
+          <option value="booksy">Booksy</option>
+          <option value="acuity">Acuity</option>
+          <option value="booker">Booker</option>
+          <option value="mangomint">MangoMint</option>
+          <option value="salonmonster">SalonMonster</option>
+          <option value="square">Square Appointments</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Gaps identified (select all that apply)</label>
+        <div class="checkbox-grid" id="gapsList">
+          <!-- populated by JS -->
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn" id="generateBtn">Generate</button>
+        <button class="btn btn-secondary" id="resetBtn" title="Clear all inputs">Reset</button>
+      </div>
+
+      <details>
+        <summary>About this tool</summary>
+        <p style="font-size:12px;color:var(--ink-2);margin:8px 0 0;">
+          Templates pull Fresha-specific value props that map directly to the gaps you select.
+          Edit the generated copy before sending. These are starting points, not final sends.
+          The 7-day plan uses standard reply rates (reactivation 12%, cold 4%, follow-ups 10%) and 35 to 45% reply to meeting conversion to back into 5+ booked discovery calls by Friday.
+        </p>
+      </details>
+    </section>
+
+    <!-- OUTPUT PANEL -->
+    <section class="card output-area" id="output">
+      <h2 id="outputTitle">Output</h2>
+      <div class="placeholder" id="placeholder">
+        Pick your ICP, size, competitor, and gaps on the left, then click <strong>Generate</strong>.<br><br>
+        Use the tabs at the top to switch between <strong>Cold Outreach</strong>, <strong>Reactivate</strong>, and the <strong>7-Day Plan</strong>.
+      </div>
+      <div id="outputContent"></div>
+    </section>
+
+  </div>
+
+  <div class="footer-note">
+    Built for the North America sales team · Edit copy before sending · Track every send in your CRM
+  </div>
+</div>
+
+<script>
+// ====================== DATA ======================
+
+const GAPS = [
+  { id: 'g_google',   label: 'No online booking via Google Search' },
+  { id: 'g_website',  label: 'No online booking on website' },
+  { id: 'g_staff',    label: 'No direct booking link for individual team members' },
+  { id: 'g_empty',    label: 'Lots of empty availability' },
+  { id: 'g_noshow',   label: 'Frequent no-shows' },
+  { id: 'g_lastmin',  label: 'Last-minute cancellations' },
+  { id: 'g_pos',      label: 'Separate payments / POS' },
+  { id: 'g_ads',      label: 'Spending on Google/Meta ads with no attribution' },
+  { id: 'g_market',   label: 'Not listed on a marketplace to attract new clients' },
+  { id: 'g_chat',     label: 'No way to chat with clients in their current platform' },
+  { id: 'g_marketing',label: 'Ineffective marketing communications' },
+  { id: 'g_loyalty',  label: 'No loyalty program (word-of-mouth only)' },
+  { id: 'g_flowsteps',label: 'Too many steps in the booking flow' },
+  { id: 'g_flowcopy', label: 'Booking flow is wordy or not clear' },
+  { id: 'g_uptime',   label: 'Platform reliability issues' },
+  { id: 'g_support',  label: 'Customer support issues' },
+  { id: 'g_mobile',   label: 'Not a mobile-friendly platform' }
+];
+
+const ICP_LANG = {
+  hair:    { noun: 'salon',      staff: 'stylists',    book: 'color and cut appointments', clients: 'regulars', vertical: 'hair salon' },
+  nail:    { noun: 'nail studio',staff: 'technicians', book: 'mani-pedi appointments',     clients: 'walk-ins and regulars', vertical: 'nail bar' },
+  beauty:  { noun: 'beauty salon',staff: 'specialists',book: 'service appointments',       clients: 'clients', vertical: 'beauty salon' },
+  barber:  { noun: 'shop',       staff: 'barbers',     book: 'cuts and fades',             clients: 'guys on a regular cycle', vertical: 'barbershop' },
+  medspa:  { noun: 'medspa',     staff: 'providers',   book: 'consults and treatments',    clients: 'patients', vertical: 'medspa' },
+  dogspa:  { noun: 'dog spa',    staff: 'groomers',    book: 'grooming appointments',      clients: 'pet parents', vertical: 'dog spa' },
+  tanning: { noun: 'studio',     staff: 'operators',   book: 'sessions',                   clients: 'clients', vertical: 'studio' }
+};
+
+const COMP_LANG = {
+  none:        { name: 'your current setup', pain: 'the back and forth of phone bookings and manual scheduling' },
+  vagaro:      { name: 'Vagaro',           pain: 'the transaction fees stacking up, and the marketing tools feeling kind of bolted on' },
+  booksy:      { name: 'Booksy',           pain: 'paying extra for every marketing feature, plus the limited POS side' },
+  acuity:      { name: 'Acuity',           pain: 'no integrated POS, and pretty thin on industry features for the beauty and wellness space' },
+  booker:      { name: 'Booker',           pain: 'the monthly cost relative to what you actually use, plus a slow product roadmap' },
+  mangomint:   { name: 'MangoMint',        pain: 'pricing that scales fast, and limited marketplace exposure' },
+  salonmonster:{ name: 'SalonMonster',     pain: 'an older interface, and missing modern marketing and loyalty automation' },
+  square:      { name: 'Square Appointments', pain: 'the POS-first design, where the booking and marketing side can feel like afterthoughts' },
+  other:       { name: 'your current platform', pain: 'the gaps between booking, payments, and marketing not living in one place' }
+};
+
+const GAP_VALUE = {
+  g_google:   'Fresha plugs into Reserve with Google, so clients can book straight from Google Search and Maps. That is where most new client discovery starts these days.',
+  g_website:  'A Fresha booking widget drops onto your site in about five minutes. Clients book 24/7 and you never have to touch the phone.',
+  g_staff:    'Every {staff_member} gets their own booking link they can share in Instagram bios, DMs, and personal pages. That captures bookings you would otherwise lose.',
+  g_empty:    'Fresha Marketplace puts you in front of millions of clients actively searching for services in your area. Operators typically fill 15 to 25% more empty slots in the first 90 days.',
+  g_noshow:   'Card on file plus configurable no-show fees usually cut no-shows by 60 to 80%. The booking is secured before anyone walks in.',
+  g_lastmin:  'Cancellation windows with auto-charge protection mean late cancels stop costing you the slot and the revenue.',
+  g_pos:      "Fresha's integrated POS gives you one platform, one fee, and processing rates that usually come in below standalone terminals.",
+  g_ads:      'Built-in attribution shows you which ads actually turn into bookings, not just clicks. Most operators cut ad spend 20 to 30% within 60 days once they see what is working.',
+  g_market:   'Fresha Marketplace gets millions of monthly visitors looking specifically for services like yours. Free new client exposure, zero ad spend.',
+  g_chat:     'Two-way SMS and in-app messaging lives right inside the client record. No more switching to your personal phone, no more losing context.',
+  g_marketing:'Pre-built email and SMS campaigns, segmented by visit frequency, services, and spend. You approve, we send.',
+  g_loyalty:  'Native loyalty rewards for visits, spend, and referrals. Operators see roughly a 12% lift in repeat visit frequency in the first quarter.',
+  g_flowsteps:"Fresha's booking flow gets most clients from service to confirmed slot in three taps. Operators switching over typically see booking completion jump 15 to 25%.",
+  g_flowcopy: 'Fresha keeps booking copy clean and human. No wall of text, no jargon, no clients abandoning the booking halfway through because they got confused.',
+  g_uptime:   'Fresha runs on enterprise-grade infrastructure used by over 100,000 businesses globally. Bookings keep coming in even when other platforms are having a bad day.',
+  g_support:  'Fresha gives you a real account manager and 24/7 in-app support, not a ticket queue. Operators switching over typically get answers in minutes, not days.',
+  g_mobile:   'Fresha is mobile-first by design, with native iOS and Android apps for both you and your clients. Most operators end up running their entire business from their phone.'
+};
+
+const GAP_SHORT = {
+  g_google:   'booking from Google Search',
+  g_website:  'online booking on your site',
+  g_staff:    'personal booking links per {staff_member}',
+  g_empty:    'filling those empty slots',
+  g_noshow:   'cutting no-shows with card on file',
+  g_lastmin:  'protecting against last-minute cancels',
+  g_pos:      'one integrated POS instead of two systems',
+  g_ads:      'tracking which ads actually book clients',
+  g_market:   'getting onto the Fresha marketplace',
+  g_chat:     'client chat inside the platform',
+  g_marketing:'automated email and SMS campaigns',
+  g_loyalty:  'a real loyalty program',
+  g_flowsteps:'a shorter booking flow that does not lose clients halfway through',
+  g_flowcopy: 'clearer booking copy clients actually understand',
+  g_uptime:   'a platform that actually stays up',
+  g_support:  'real customer support that responds in minutes',
+  g_mobile:   'a platform that actually works on a phone'
+};
+
+
+// ====================== STATE ======================
+let mode = 'cold';
+const state = {
+  rep: '',
+  contact: '',
+  business: '',
+  icp: 'hair',
+  size: 'small',
+  competitor: 'none',
+  gaps: []
+};
+
+// Try restoring rep name from localStorage (best-effort)
+try {
+  const stored = localStorage.getItem('frp_rep');
+  if (stored) state.rep = stored;
+} catch(e) {}
+
+// ====================== INIT UI ======================
+function renderGaps() {
+  const host = document.getElementById('gapsList');
+  host.innerHTML = GAPS.map(g => `
+    <label class="check-row">
+      <input type="checkbox" value="${g.id}" data-gap>
+      <span>${g.label}</span>
+    </label>
+  `).join('');
+}
+renderGaps();
+
+document.getElementById('repName').value = state.rep;
+
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    mode = tab.dataset.mode;
+    updatePanelsForMode();
+    clearOutput();
+  });
+});
+
+function updatePanelsForMode() {
+  // For 7-day plan, hide contact/business name (not needed)
+  const isPlan = mode === 'plan';
+  document.getElementById('contactField').style.display = isPlan ? 'none' : '';
+  document.getElementById('businessField').style.display = isPlan ? 'none' : '';
+  document.getElementById('outputTitle').textContent =
+    mode === 'cold' ? 'Cold Outreach · 5 message variations'
+    : mode === 'reactivate' ? 'Reactivation · 5 message variations'
+    : 'Your 7-Day Pipeline Plan';
+}
+
+function clearOutput() {
+  document.getElementById('outputContent').innerHTML = '';
+  document.getElementById('placeholder').style.display = 'block';
+}
+
+document.getElementById('resetBtn').addEventListener('click', () => {
+  document.getElementById('contactName').value = '';
+  document.getElementById('businessName').value = '';
+  document.getElementById('icp').value = 'hair';
+  document.getElementById('size').value = 'small';
+  document.getElementById('competitor').value = 'none';
+  document.querySelectorAll('[data-gap]').forEach(c => c.checked = false);
+  clearOutput();
+});
+
+document.getElementById('generateBtn').addEventListener('click', () => {
+  // Gather state
+  state.rep = document.getElementById('repName').value.trim() || '[Your name]';
+  state.contact = document.getElementById('contactName').value.trim();
+  state.business = document.getElementById('businessName').value.trim();
+  state.icp = document.getElementById('icp').value;
+  state.size = document.getElementById('size').value;
+  state.competitor = document.getElementById('competitor').value;
+  state.gaps = Array.from(document.querySelectorAll('[data-gap]:checked')).map(c => c.value);
+
+  try { localStorage.setItem('frp_rep', state.rep); } catch(e) {}
+
+  document.getElementById('placeholder').style.display = 'none';
+
+  if (mode === 'cold') {
+    document.getElementById('outputContent').innerHTML = renderColdMessages();
+  } else if (mode === 'reactivate') {
+    document.getElementById('outputContent').innerHTML = renderReactivationMessages();
+  } else {
+    document.getElementById('outputContent').innerHTML = renderPlan();
+  }
+  attachCopyHandlers();
+});
+
+// ====================== HELPERS ======================
+function tpl(text, ctx) {
+  return text.replace(/\{(\w+)\}/g, (_, k) => ctx[k] != null ? ctx[k] : '{' + k + '}');
+}
+
+function buildContext() {
+  const icp = ICP_LANG[state.icp];
+  const comp = COMP_LANG[state.competitor];
+  const contact = state.contact || 'there';
+  const business = state.business || `your ${icp.noun}`;
+  const staff_member = icp.staff.replace(/s$/, ''); // singular
+  return {
+    contact, business, rep: state.rep,
+    icp_noun: icp.noun, staff: icp.staff, staff_member, book: icp.book,
+    clients: icp.clients, vertical: icp.vertical,
+    comp: comp.name, comp_pain: comp.pain,
+    size_label: state.size === 'small' ? 'team of 2 to 6' : 'team of 6+'
+  };
+}
+
+function buildValueLines() {
+  if (state.gaps.length === 0) {
+    return ['We help operators in your space pull booking, payments, marketing, and client communications into one platform, with no per transaction fees on most plans.'];
+  }
+  const ctx = buildContext();
+  return state.gaps.slice(0, 3).map(id => tpl(GAP_VALUE[id], ctx));
+}
+
+function buildGapBullets() {
+  if (state.gaps.length === 0) return '';
+  const ctx = buildContext();
+  return state.gaps.slice(0, 3).map(id => '• ' + tpl(GAP_VALUE[id], ctx)).join('\n');
+}
+
+function gapPhrase() {
+  if (state.gaps.length === 0) return 'streamlining how your business runs';
+  const ctx = buildContext();
+  const phrases = state.gaps.slice(0, 2).map(id => tpl(GAP_SHORT[id], ctx));
+  return phrases.length === 1 ? phrases[0] : phrases.join(' and ');
+}
+
+function escapeHtml(s) {
+  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function messageCard(opts) {
+  const idx = opts.idx;
+  const cssId = `msg-${mode}-${idx}`;
+  return `
+    <div class="message-block">
+      <div class="meta">
+        <div>
+          <span class="pill ${opts.pillClass || ''}">${opts.label}</span>
+          <span style="margin-left:6px;font-size:11px;color:var(--ink-3);font-weight:600;">${opts.tagline}</span>
+        </div>
+        <button class="copy-btn" data-copy-target="${cssId}">Copy</button>
+      </div>
+      ${opts.subject ? `<div class="subject-line"><span style="color:var(--ink-3);font-weight:500;">Subject:</span> ${escapeHtml(opts.subject)}</div>` : ''}
+      <div class="body-text" id="${cssId}">${escapeHtml((opts.subject ? 'Subject: ' + opts.subject + '\n\n' : '') + opts.body)}</div>
+    </div>
+  `;
+}
+
+function attachCopyHandlers() {
+  document.querySelectorAll('.copy-btn').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const target = document.getElementById(btn.dataset.copyTarget);
+      if (!target) return;
+      const text = target.innerText;
+      try {
+        await navigator.clipboard.writeText(text);
+        const orig = btn.textContent;
+        btn.classList.add('copied');
+        btn.textContent = 'Copied!';
+        setTimeout(() => { btn.classList.remove('copied'); btn.textContent = orig; }, 1400);
+      } catch(e) {
+        // Fallback
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta); ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        btn.textContent = 'Copied!';
+        setTimeout(() => { btn.textContent = 'Copy'; }, 1400);
+      }
+    });
+  });
+}
+
+// ====================== COLD OUTREACH ======================
+function renderColdMessages() {
+  const ctx = buildContext();
+  const gapLine = gapPhrase();
+  const bullets = buildGapBullets();
+  const valueLines = buildValueLines();
+  const primaryValue = valueLines[0];
+
+  const messages = [];
+
+  // 1. Direct value prop (email)
+  messages.push({
+    label: 'Email',
+    pillClass: 'cold',
+    tagline: 'Direct value prop · short',
+    subject: state.contact ? `${state.contact}, quick thought` : 'quick thought',
+    body:
+`Hi ${ctx.contact},
+
+Quick note. I came across ${ctx.business} and noticed a couple of things most ${ctx.icp_noun}s your size tend to leave on the table:
+
+${bullets || '• Booking, payments, and marketing usually live in separate tools, and that costs revenue.'}
+
+We work with thousands of ${ctx.vertical}s on Fresha. ${primaryValue}
+
+Worth a 15 minute look this week to see if the numbers move for ${ctx.business}?
+
+Thanks,
+${ctx.rep}`
+  });
+
+  // 2. Question-led (email)
+  messages.push({
+    label: 'Email',
+    pillClass: 'cold',
+    tagline: 'Question-led · invites reply',
+    subject: 'quick question',
+    body:
+`Hi ${ctx.contact},
+
+One question for you. When a new client finds ${ctx.business} on Google, can they book a slot right there, or do they have to pick up the phone?
+
+Reason I ask. Most ${ctx.vertical}s I talk to on ${ctx.comp} are losing 30 to 40% of that discovery traffic to that single friction point. Fresha books directly from Google Search, Maps, and a widget on your site, and it is free to set up.
+
+Open to a quick walkthrough? I can show you what it would look like for ${ctx.business} in about 15 minutes.
+
+Thanks,
+${ctx.rep}`
+  });
+
+  // 3. Social proof / similar customer (email)
+  messages.push({
+    label: 'Email',
+    pillClass: 'cold',
+    tagline: 'Social proof · peer comparison',
+    subject: state.business ? `for ${state.business}` : 'noticed something',
+    body:
+`Hi ${ctx.contact},
+
+We recently helped a ${ctx.size_label} ${ctx.icp_noun} similar to ${ctx.business} fill 22% more of their previously empty availability inside 90 days, without spending more on ads.
+
+Short version of what shifted:
+${bullets || '• Marketplace exposure to clients actively searching for services.\n• Card on file to cut no-shows.\n• Automated re-engagement of clients who hadn\'t rebooked.'}
+
+If any of that sounds useful for ${ctx.business}, happy to walk through what we would do specifically for your shop. 15 minutes, no pitch deck.
+
+Thanks,
+${ctx.rep}`
+  });
+
+  // 4. Competitor-switch / industry-insight (email)
+  messages.push({
+    label: 'Email',
+    pillClass: 'cold',
+    tagline: state.competitor === 'none' ? 'Industry data hook' : 'Competitor-aware',
+    subject: state.contact ? `${state.contact}, two minutes?` : 'two minutes?',
+    body:
+`Hi ${ctx.contact},
+
+${state.competitor === 'none'
+  ? `Across the ${ctx.vertical}s I work with, the operators growing fastest right now have one thing in common. Their booking, payments, and client comms live in one platform, not three.`
+  : `When I sit down with operators on ${ctx.comp}, the same theme comes up. It is usually ${ctx.comp_pain}.`}
+
+That is where Fresha tends to land:
+${bullets || '• One platform, one fee, no juggling logins.\n• Free new client exposure through our marketplace.\n• Marketing automation that actually triggers rebookings.'}
+
+Open to comparing notes for 15 minutes this week? Even if Fresha is not a fit today, you will leave with a clear read on where the leakage is.
+
+Thanks,
+${ctx.rep}`
+  });
+
+  // 5. LinkedIn / DM short talk track
+  messages.push({
+    label: 'DM / LinkedIn',
+    pillClass: 'cold',
+    tagline: 'Short outbound · DM-friendly',
+    body:
+`Hi ${ctx.contact}, saw ${ctx.business} and wanted to reach out. I work with a lot of ${ctx.vertical}s in your range (${ctx.size_label}) and most of them are losing real money on ${gapLine}.
+
+Fresha covers both. Booking, payments, marketing, marketplace exposure, all in one place, no per transaction fees on most plans.
+
+Worth a quick 15 minute call to see if the numbers work for you?`
+  });
+
+  // 6. Phone / voicemail talk track (BONUS)
+  const talkTrack = renderPhoneTalkTrack(ctx, gapLine);
+
+  return messages.map((m, i) => messageCard({ ...m, idx: i })).join('') + talkTrack;
+}
+
+function renderPhoneTalkTrack(ctx, gapLine) {
+  const body =
+`OPENER:
+"Hi ${ctx.contact}, this is ${ctx.rep} with Fresha. Quick reason for the call. We work with ${ctx.vertical}s in your range and most of them are losing money on ${gapLine}. Do you have 30 seconds, or should I catch you back at a better time?"
+
+IF THEY SAY GO AHEAD:
+"Appreciate it. What I do is pretty simple. I run a 15 minute walkthrough showing exactly how Fresha would plug into ${ctx.business} and what the math would look like compared to ${ctx.comp}. No pitch deck, no hard sell. If it is a fit you will see it inside 5 minutes."
+
+IF THEY SAY NOT INTERESTED:
+"Totally fair. Mind if I ask, is it because you are locked into ${ctx.comp}, or just not feeling the friction you would want to solve right now?" [listen, then either book or close out cleanly]
+
+VOICEMAIL (under 20 seconds):
+"Hi ${ctx.contact}, this is ${ctx.rep} with Fresha. Reaching out about ${ctx.business}. Most ${ctx.vertical}s I work with are leaving real money on the table around ${gapLine}, and I have a quick way to show you what that is costing. Call me back at [number], or shoot me an email. Talk soon."`;
+
+  return messageCard({
+    label: 'Phone',
+    pillClass: 'cold',
+    tagline: 'Bonus · cold call + voicemail',
+    body,
+    idx: 99
+  });
+}
+
+// ====================== REACTIVATION ======================
+function renderReactivationMessages() {
+  const ctx = buildContext();
+  const gapLine = gapPhrase();
+  const bullets = buildGapBullets();
+
+  const messages = [];
+
+  // 1. Circling back with something new
+  messages.push({
+    label: 'Email',
+    pillClass: 'warm',
+    tagline: 'Circling back · new development',
+    subject: state.contact ? `${state.contact},` : 'circling back',
+    body:
+`Hi ${ctx.contact},
+
+It has been a minute since we last connected on Fresha for ${ctx.business}. Wanted to circle back for one specific reason. A few things have shifted on our side that line up with what you flagged last time.
+
+Specifically:
+${bullets || '• Lower transaction fees on our integrated POS.\n• Faster Google Reserve activation, typically same week.\n• New marketplace traffic in your area you can tap into.'}
+
+Worth 15 minutes to see if anything has changed on your end that would make this make sense now?
+
+Thanks,
+${ctx.rep}`
+  });
+
+  // 2. Empathetic "what changed"
+  messages.push({
+    label: 'Email',
+    pillClass: 'warm',
+    tagline: 'Empathetic · what changed',
+    subject: state.contact ? `${state.contact}, still around?` : 'still around?',
+    body:
+`Hi ${ctx.contact},
+
+I do not want to be a pest, so I will keep this short.
+
+Last time we talked about Fresha for ${ctx.business}, the timing wasn't right. Totally understood. I'm just checking in to see whether anything has shifted on your end. Busier season, more no-shows, frustrations with ${ctx.comp}, anything making ${gapLine} more of a pain than it was before.
+
+If yes, happy to pick it back up. If not, I will leave you alone for a while.
+
+Thanks,
+${ctx.rep}`
+  });
+
+  // 3. Specific new value / case study
+  messages.push({
+    label: 'Email',
+    pillClass: 'warm',
+    tagline: 'Proof point · peer result',
+    subject: state.business ? `for ${state.business}` : 'worth a quick look',
+    body:
+`Hi ${ctx.contact},
+
+Sharing this because it might be relevant to ${ctx.business}.
+
+A ${ctx.size_label} ${ctx.icp_noun} we onboarded recently, same setup you were running last we spoke, saw:
+
+• 23% fewer no-shows in 60 days
+• ~18% more bookings via Google and the marketplace
+• ~$1,400/mo back in their pocket after consolidating off ${ctx.comp === 'your current platform' ? 'their old stack' : ctx.comp}
+
+If we revisited Fresha for ${ctx.business} now, I'd benchmark you against that and walk through what your specific numbers would look like. 15 minutes.
+
+Thanks,
+${ctx.rep}`
+  });
+
+  // 4. "Closing the loop" / breakup
+  messages.push({
+    label: 'Email',
+    pillClass: 'warm',
+    tagline: 'Breakup · close the loop',
+    subject: 'close the file?',
+    body:
+`Hi ${ctx.contact},
+
+I have reached out a few times about Fresha and haven't heard back. Totally fine, I know how the inbox goes.
+
+Mind if I close out the file for ${ctx.business} on my end? If you would rather I check back in next quarter (or never), just reply with:
+
+  A) Pick it back up, I'm interested
+  B) Try me next quarter
+  C) Stop reaching out
+
+That's it. Whatever you choose, I'll respect it.
+
+Thanks,
+${ctx.rep}`
+  });
+
+  // 5. New angle / shift in market
+  messages.push({
+    label: 'SMS',
+    pillClass: 'warm',
+    tagline: 'Short SMS reactivation',
+    body:
+`Hey ${ctx.contact}, it is ${ctx.rep} from Fresha. Last time we talked about ${ctx.business}, ${gapLine} was the sticking point. We have made some real changes since then. Got 10 minutes this week to take another look? No pressure either way.`
+  });
+
+  return messages.map((m, i) => messageCard({ ...m, idx: i })).join('');
+}
+
+// ====================== 7-DAY PLAN ======================
+function renderPlan() {
+  // Bake in the math
+  // Reply rates: reactivation 12%, cold 4%, follow-ups 10%
+  // Reply→meeting: reactivation 40%, cold 35%, follow-ups 45%
+  const days = [
+    { name: 'Monday',    react: 12, cold: 15, follow: 3,  focus: 'Front-load the week. Heaviest outreach day.' },
+    { name: 'Tuesday',   react: 12, cold: 14, follow: 4,  focus: 'Keep momentum. Monday replies start landing.' },
+    { name: 'Wednesday', react: 10, cold: 12, follow: 8,  focus: 'Hump day. Work the Monday and Tuesday replies.' },
+    { name: 'Thursday',  react: 8,  cold: 10, follow: 12, focus: 'Heavy follow-up day. Book the meetings.' },
+    { name: 'Friday',    react: 8,  cold: 9,  follow: 13, focus: 'Confirm next-week meetings. Clean the CRM.' }
+  ];
+
+  const totals = days.reduce((acc, d) => {
+    acc.react += d.react; acc.cold += d.cold; acc.follow += d.follow; return acc;
+  }, { react: 0, cold: 0, follow: 0 });
+
+  const reactMeetings  = totals.react  * 0.12 * 0.40;
+  const coldMeetings   = totals.cold   * 0.04 * 0.35;
+  const followMeetings = totals.follow * 0.10 * 0.45;
+  const totalMeetings  = reactMeetings + coldMeetings + followMeetings;
+
+  const tasksPerDay = (d) => {
+    const list = [];
+    list.push({
+      key: 'react',
+      label: `<strong>${d.react} reactivation messages.</strong> Pull from your dead and cold CRM stage. Use the Reactivate tab for templates, edit before sending.`
+    });
+    list.push({
+      key: 'cold',
+      label: `<strong>${d.cold} cold outbound touches.</strong> Fresh ICP-matched accounts. Use the Cold Outreach tab and rotate channels: email, DM, phone.`
+    });
+    list.push({
+      key: 'follow',
+      label: `<strong>${d.follow} follow-ups.</strong> To prospects you've already touched this week, plus your recent open opportunities.`
+    });
+    list.push({
+      key: 'block',
+      label: `<strong>Time-box: 30 min total.</strong> 12 min reactivations, 12 min cold, 5 min follow-ups, 1 min CRM hygiene.`
+    });
+    list.push({
+      key: 'log',
+      label: `<strong>Log every touch in HubSpot</strong> before closing the block. If it's not in HubSpot, it didn't happen.`
+    });
+    return list;
+  };
+
+  let html = '';
+
+  // Summary stats
+  html += `
+    <div class="plan-summary">
+      <div class="stat">
+        <div class="label">Weekly target</div>
+        <div class="value">${totalMeetings.toFixed(1)}</div>
+        <div class="sub">discovery calls booked by Friday</div>
+      </div>
+      <div class="stat">
+        <div class="label">Reactivations</div>
+        <div class="value">${totals.react}</div>
+        <div class="sub">→ ~${reactMeetings.toFixed(1)} meetings</div>
+      </div>
+      <div class="stat">
+        <div class="label">Cold outbound</div>
+        <div class="value">${totals.cold}</div>
+        <div class="sub">→ ~${coldMeetings.toFixed(1)} meetings</div>
+      </div>
+      <div class="stat">
+        <div class="label">Follow-ups</div>
+        <div class="value">${totals.follow}</div>
+        <div class="sub">→ ~${followMeetings.toFixed(1)} meetings</div>
+      </div>
+    </div>
+  `;
+
+  // Daily breakdown
+  days.forEach((d, di) => {
+    html += `
+      <div class="day-card">
+        <h3>${d.name}
+          <span style="font-size:12px;font-weight:600;color:var(--ink-3);">${d.react + d.cold + d.follow} touches · 30 min</span>
+        </h3>
+        <div class="day-meta">${d.focus}</div>
+        <ul>
+          ${tasksPerDay(d).map((t, ti) => `
+            <li>
+              <input type="checkbox" data-plan-check="d${di}t${ti}" id="d${di}t${ti}">
+              <label for="d${di}t${ti}" style="flex:1;cursor:pointer;" data-label-for="d${di}t${ti}">${t.label}</label>
+            </li>
+          `).join('')}
+        </ul>
+      </div>
+    `;
+  });
+
+  // Math footnote
+  html += `
+    <div class="math-note">
+      <strong>The math behind the plan.</strong>
+      50 reactivations × 12% reply × 40% reply→meeting = <strong>2.4 meetings</strong>.
+      60 cold touches × 4% reply × 35% reply→meeting = <strong>0.8 meetings</strong>.
+      40 follow-ups × 10% reply × 45% reply→meeting = <strong>1.8 meetings</strong>.
+      Total: <strong>~5.0 booked discovery calls</strong> by Friday at standard rates.
+      Personalization on the gap and ICP angle typically lifts these rates 1.5 to 2x, so over-execute on volume early in the week. That way Thursday and Friday follow-ups compound.
+    </div>
+    <div class="math-note" style="border-left-color: var(--good); margin-top: 10px;">
+      <strong>Coaching note for the rep.</strong>
+      If you're not pacing 5+ booked calls by EOD Thursday, switch the Friday mix to <em>more follow-ups, fewer cold touches</em>. The replies are already in your inbox. Go work them.
+    </div>
+    <div style="margin-top:16px;">
+      <button class="btn btn-secondary" id="resetPlanBtn">Reset checklist</button>
+    </div>
+  `;
+
+  // attach reset handler after render
+  setTimeout(() => {
+    const r = document.getElementById('resetPlanBtn');
+    if (r) r.addEventListener('click', () => {
+      document.querySelectorAll('[data-plan-check]').forEach(c => {
+        c.checked = false;
+        try { localStorage.removeItem('frp_check_' + c.dataset.planCheck); } catch(e) {}
+        const lbl = document.querySelector(`[data-label-for="${c.dataset.planCheck}"]`);
+        if (lbl) lbl.classList.remove('done-mark');
+      });
+    });
+
+    // Restore checkbox state and wire change handler
+    document.querySelectorAll('[data-plan-check]').forEach(c => {
+      const key = 'frp_check_' + c.dataset.planCheck;
+      try {
+        if (localStorage.getItem(key) === '1') {
+          c.checked = true;
+          const lbl = document.querySelector(`[data-label-for="${c.dataset.planCheck}"]`);
+          if (lbl) lbl.classList.add('done-mark');
+        }
+      } catch(e) {}
+      c.addEventListener('change', () => {
+        const lbl = document.querySelector(`[data-label-for="${c.dataset.planCheck}"]`);
+        if (lbl) lbl.classList.toggle('done-mark', c.checked);
+        try {
+          if (c.checked) localStorage.setItem(key, '1');
+          else localStorage.removeItem(key);
+        } catch(e) {}
+      });
+    });
+  }, 0);
+
+  return html;
+}
+
+// Initial UI state
+updatePanelsForMode();
+</script>
+</body>
+</html>
